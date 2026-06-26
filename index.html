@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F7F3EA" />
+<title>FullChair — Fewer No-Shows for Dental Clinics in Kenya</title>
+<meta name="description" content="FullChair texts your patients to remind and confirm every appointment, so fewer chairs sit empty. Fewer no-shows, a fuller schedule, less work for your front desk. From KSh 20,000/month — set up in 7 days." />
+<link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123E30'/%3E%3Crect x='7' y='8' width='18' height='17' rx='3' fill='none' stroke='%23C99B45' stroke-width='2'/%3E%3Cpath d='M7 13h18' stroke='%23C99B45' stroke-width='2'/%3E%3Cpath d='m12 18 3 3 5-5' fill='none' stroke='%23C99B45' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-calcheck" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m9 15 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-7 4 4 8-9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 5h5v5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 19a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-recare" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.4 4.1 1.2 6L12 16.9 6.6 19.5l1.2-6L3.4 9.4l6-.7z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m0 0-6-6m6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h-2A1.5 1.5 0 0 0 3 4.6C3 13 11 21 19.4 21A1.5 1.5 0 0 0 21 19.5v-2a1.3 1.3 0 0 0-1-1.3l-3-.7a1.3 1.3 0 0 0-1.3.5l-.9 1.2a13 13 0 0 1-5-5l1.2-.9a1.3 1.3 0 0 0 .5-1.3l-.7-3A1.3 1.3 0 0 0 9.5 6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.5 3.5 0 0 1 0 6.6M17.5 20c0-2.6-1-4.4-2.5-5.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 7c-3 1-5 3.5-5 7.5 0 2.2 1.4 3.5 3.2 3.5 1.7 0 3-1.2 3-3 0-1.7-1.2-2.9-2.8-2.9M21 7c-3 1-5 3.5-5 7.5 0 2.2 1.4 3.5 3.2 3.5 1.7 0 3-1.2 3-3 0-1.7-1.2-2.9-2.8-2.9" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.3 6.3 0 0 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 5 5.2v6.1c0 4.6 3 8.3 7 10.2 4-1.9 7-5.6 7-10.2V5.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- ============ ANNOUNCE ============ -->
+<div class="announce" id="announce">
+  <div class="wrap announce__inner">
+    <p><span class="dot"></span> Taking on <strong>3 new clinics</strong> this month — up and running in 7 days. <button class="announce__cta" data-demo>Claim a spot <svg class="ic"><use href="#i-arrow"/></svg></button></p>
+    <button class="announce__close" id="announceClose" aria-label="Dismiss"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#top" class="brand" aria-label="FullChair home">
+      <span class="brand__mark"><svg class="ic"><use href="#i-calcheck"/></svg></span>
+      <span class="brand__text">FullChair<small>fewer no-shows</small></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#included">What you get</a>
+      <a href="#scripts">The texts</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch theme" title="Switch theme">
+        <svg class="ic ic--sun"><use href="#i-sun"/></svg><svg class="ic ic--moon"><use href="#i-moon"/></svg>
+      </button>
+      <button class="btn btn--primary" data-demo>Book a 10-min call</button>
+      <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO + NO-SHOW CALCULATOR ============ -->
+<section class="hero" id="hero">
+  <div class="hero__bg" aria-hidden="true"><div class="hero__mesh"></div><div class="hero__grid"></div></div>
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <span class="pill"><span class="dot"></span> For dental clinics in Kenya</span>
+      <h1 class="hero__title">Fewer no-shows. <span class="grad-text">Fuller chairs.</span> More money in the bank.</h1>
+      <p class="hero__lede">We text your patients to remind and confirm every appointment — so they actually show up, your schedule stays full, and your front desk stops chasing people all day.</p>
+      <div class="hero__cta">
+        <button class="btn btn--primary btn--lg" data-demo><svg class="ic"><use href="#i-phone"/></svg> Book a 10-min call</button>
+        <button class="btn btn--ghost btn--lg" id="scrollScripts"><svg class="ic"><use href="#i-msg"/></svg> See the texts</button>
+      </div>
+      <ul class="hero__ticks">
+        <li><svg class="ic"><use href="#i-check"/></svg> Set up in about 7 days — we do all of it</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> Your patients just get a text. No app, nothing to learn</li>
+      </ul>
+    </div>
+
+    <!-- Interactive No-Show Loss Calculator -->
+    <aside class="calc" id="calc" aria-label="No-show loss calculator">
+      <div class="calc__head">
+        <p class="calc__kicker"><svg class="ic"><use href="#i-trend"/></svg> No-show calculator</p>
+        <h2 class="calc__title">How much are no-shows costing you?</h2>
+      </div>
+
+      <div class="calc__sliders">
+        <div class="slider" data-slider>
+          <div class="slider__top"><label for="sAppts">Appointments booked / month</label><output id="oAppts" class="slider__val">200</output></div>
+          <input id="sAppts" type="range" min="40" max="800" step="10" value="200" />
+        </div>
+        <div class="slider" data-slider>
+          <div class="slider__top"><label for="sValue">Average value per appointment</label><output id="oValue" class="slider__val">KSh 5,000</output></div>
+          <input id="sValue" type="range" min="1000" max="30000" step="500" value="5000" />
+        </div>
+        <div class="slider" data-slider>
+          <div class="slider__top"><label for="sNoshow">No-show &amp; cancellation rate</label><output id="oNoshow" class="slider__val">20%</output></div>
+          <input id="sNoshow" type="range" min="5" max="50" step="1" value="20" />
+        </div>
+      </div>
+
+      <div class="calc__result">
+        <p class="calc__rlabel">You could win back</p>
+        <div class="calc__big"><span class="calc__cur">KSh</span><span id="calcMonthly" class="calc__num">0</span><span class="calc__per">/mo</span></div>
+        <p class="calc__year">You're losing about <strong id="calcLost">KSh 0</strong> to no-shows every month · <span class="calc__roi" id="calcRoi">0×</span> the fee</p>
+
+        <div class="cmp">
+          <div class="cmp__row"><span class="cmp__l">Empty chairs now</span><span class="cmp__v" id="cmpNow">0</span><i class="cmp__bar cmp__bar--bad"></i></div>
+          <div class="cmp__row"><span class="cmp__l">With FullChair</span><span class="cmp__v" id="cmpAfter">0</span><i class="cmp__bar cmp__bar--good"></i></div>
+        </div>
+
+        <button class="btn btn--primary btn--block btn--lg" data-demo>Stop losing this money <svg class="ic"><use href="#i-arrow"/></svg></button>
+        <p class="calc__note">A realistic estimate — drag the sliders to match your clinic.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee-sec" aria-label="What you get">
+  <p class="marquee__label">What it means for your clinic</p>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Fewer no-shows</span><span>·</span><span>A fuller schedule</span><span>·</span><span>Less front-desk stress</span><span>·</span><span>Patients who show up</span><span>·</span><span>More revenue</span><span>·</span><span>Calmer mornings</span><span>·</span>
+      <span>Fewer no-shows</span><span>·</span><span>A fuller schedule</span><span>·</span><span>Less front-desk stress</span><span>·</span><span>Patients who show up</span><span>·</span><span>More revenue</span><span>·</span><span>Calmer mornings</span><span>·</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section" id="problem">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-trend"/></svg> The real problem</span>
+      <h2 class="section__title">You don't have a marketing problem.<br><span class="grad-text">You have a no-show problem.</span></h2>
+      <p class="section__sub">Every empty chair is money you already booked — then it walks out the door. The fix isn't more ads. It's making sure patients actually turn up.</p>
+    </div>
+    <div class="leaks">
+      <div class="leak"><span class="leak__big" data-count="20" data-suffix="%">0</span><p>of booked patients no-show when there are no reminders</p></div>
+      <div class="leak"><span class="leak__big" data-count="60" data-suffix="%">0</span><p>fewer no-shows once reminders &amp; confirmations go out</p></div>
+      <div class="leak"><span class="leak__big" data-count="90" data-suffix="%">0</span><p>of text reminders are read within minutes</p></div>
+      <div class="leak"><span class="leak__big" data-count="5" data-suffix="">0</span><p>hours a week your front desk wastes chasing confirmations</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU GET ============ -->
+<section class="section section--alt" id="included">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-check"/></svg> What you get</span>
+      <h2 class="section__title">One job, done completely: <span class="grad-text">getting patients to show up.</span></h2>
+      <p class="section__sub">No dashboards. Nothing new for your team to learn. Just fuller days. It's all in one package — the No-Show Recovery System.</p>
+    </div>
+    <div class="feats">
+      <article class="pillar">
+        <span class="pillar__ic"><svg class="ic"><use href="#i-bell"/></svg></span>
+        <h3>SMS reminders</h3>
+        <p>Every patient gets a friendly text before their visit. No more "I forgot."</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar__ic"><svg class="ic"><use href="#i-check"/></svg></span>
+        <h3>Appointment confirmations</h3>
+        <p>They confirm with one reply. You know who's coming before the day even starts.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar__ic"><svg class="ic"><use href="#i-recare"/></svg></span>
+        <h3>Rescheduling</h3>
+        <p>Can't make it? We help them grab a new slot on the spot — so the chair doesn't sit empty.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar__ic"><svg class="ic"><use href="#i-bolt"/></svg></span>
+        <h3>Done-for-you setup</h3>
+        <p>We set the whole thing up in about a week. You don't touch a thing.</p>
+      </article>
+      <article class="pillar">
+        <span class="pillar__ic"><svg class="ic"><use href="#i-users"/></svg></span>
+        <h3>Monthly support</h3>
+        <p>We keep it running and sharpen the messages every month. You just see fuller days.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-recare"/></svg> How it works</span>
+      <h2 class="section__title">Three steps. <span class="grad-text">Then you forget about it.</span></h2>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="step__n">01</span><span class="step__ic"><svg class="ic"><use href="#i-bolt"/></svg></span><h3>We set it up</h3><p>Give us 20 minutes and your appointment list. We handle everything else — ready in about 7 days.</p></li>
+      <li class="step"><span class="step__n">02</span><span class="step__ic"><svg class="ic"><use href="#i-msg"/></svg></span><h3>Your patients get a text</h3><p>Before each visit they get a reminder and a quick confirm. They reply — and you know who's coming.</p></li>
+      <li class="step"><span class="step__n">03</span><span class="step__ic"><svg class="ic"><use href="#i-trend"/></svg></span><h3>More of them show up</h3><p>Empty chairs fill back up, your team stops chasing people, and you make more money.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TEXTS / SWIPE FILE ============ -->
+<section class="section section--alt" id="scripts">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-msg"/></svg> The texts</span>
+      <h2 class="section__title">The messages your patients <span class="grad-text">actually reply to.</span></h2>
+      <p class="section__sub">Short, friendly, and in your clinic's name — never spammy. Here's a peek.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Message types">
+      <button class="tab is-active" role="tab" aria-selected="true" data-tab="remind"><svg class="ic"><use href="#i-bell"/></svg> Reminders</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="confirm"><svg class="ic"><use href="#i-check"/></svg> Confirmations</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="reschedule"><svg class="ic"><use href="#i-recare"/></svg> Rescheduling</button>
+    </div>
+
+    <!-- REMINDERS -->
+    <div class="tabpanel is-active" role="tabpanel" data-panel="remind">
+      <div class="msg-grid">
+        <div class="bubble bubble--sms">
+          <div class="bubble__head"><svg class="ic"><use href="#i-msg"/></svg> SMS · 1 day before</div>
+          <p class="bubble__body" data-copytext>Hi {FirstName}, friendly reminder of your appointment at {Clinic} tomorrow, {Day} at {Time}. We're looking forward to seeing you 🦷 Reply C to confirm or R to reschedule.</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+        <div class="bubble bubble--sms">
+          <div class="bubble__head"><svg class="ic"><use href="#i-msg"/></svg> SMS · morning of</div>
+          <p class="bubble__body" data-copytext>Good morning {FirstName}! Just a reminder you're booked with {Clinic} today at {Time}. See you soon — reply C if you're all set 👍</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+        <div class="bubble bubble--sms">
+          <div class="bubble__head"><svg class="ic"><use href="#i-msg"/></svg> SMS · 3 days before</div>
+          <p class="bubble__body" data-copytext>Hi {FirstName}, you've got an appointment coming up at {Clinic} on {Day} at {Time}. Pop it in your calendar so it doesn't sneak up on you 🙂 Reply C to confirm.</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFIRMATIONS -->
+    <div class="tabpanel" role="tabpanel" data-panel="confirm" hidden>
+      <div class="msg-grid">
+        <div class="bubble bubble--email">
+          <div class="bubble__head"><svg class="ic"><use href="#i-check"/></svg> SMS · confirm request</div>
+          <p class="bubble__body" data-copytext>Hi {FirstName}, are you still good for {Day} at {Time}? Reply YES to lock it in, or NO and we'll find a better time for you. — {Clinic}</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+        <div class="bubble bubble--email">
+          <div class="bubble__head"><svg class="ic"><use href="#i-check"/></svg> SMS · after they confirm</div>
+          <p class="bubble__body" data-copytext>Thanks {FirstName}! You're all set for {Day} at {Time} 👍 We've got you down. See you soon at {Clinic}.</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+        <div class="bubble bubble--email">
+          <div class="bubble__head"><svg class="ic"><use href="#i-check"/></svg> SMS · gentle nudge (no reply)</div>
+          <p class="bubble__body" data-copytext>Hi {FirstName}, quick one — can we still expect you {Day} at {Time}? A simple YES or NO helps us keep the day running smoothly 🙏 Thank you!</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESCHEDULING -->
+    <div class="tabpanel" role="tabpanel" data-panel="reschedule" hidden>
+      <div class="msg-grid">
+        <div class="bubble bubble--alt">
+          <div class="bubble__head"><svg class="ic"><use href="#i-recare"/></svg> SMS · they replied "reschedule"</div>
+          <p class="bubble__body" data-copytext>No problem at all, {FirstName}! We've got openings {Day1} at {Time1} or {Day2} at {Time2}. Reply with the one that suits and it's yours. — {Clinic}</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+        <div class="bubble bubble--alt">
+          <div class="bubble__head"><svg class="ic"><use href="#i-recare"/></svg> SMS · missed their visit</div>
+          <p class="bubble__body" data-copytext>Hi {FirstName}, we missed you today — no worries, life happens! Want to grab another slot this week? Reply and we'll sort it out in a minute.</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+        <div class="bubble bubble--alt">
+          <div class="bubble__head"><svg class="ic"><use href="#i-recare"/></svg> SMS · fill a freed-up slot</div>
+          <p class="bubble__body" data-copytext>Hi {FirstName}, a spot just opened up at {Clinic} on {Day} at {Time}. Want it before someone else grabs it? Reply YES and it's booked.</p>
+          <button class="copy" data-copy><svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS / MATH ============ -->
+<section class="section results" id="results">
+  <div class="wrap results__inner">
+    <div class="results__copy">
+      <span class="eyebrow"><svg class="ic"><use href="#i-trend"/></svg> The math</span>
+      <h2 class="section__title">Stop even half your no-shows <span class="grad-text">and it pays for itself many times over.</span></h2>
+      <p class="section__sub">You don't need more patients. You need the ones you've already booked to actually show up.</p>
+      <div class="results__stats">
+        <div><span class="rs__num" data-count="6" data-suffix="×">0</span><small>Return on your monthly fee</small></div>
+        <div><span class="rs__num" data-count="60" data-suffix="%">0</span><small>Fewer no-shows</small></div>
+        <div><span class="rs__num" data-count="7" data-suffix="">0</span><small>Days to go live</small></div>
+      </div>
+    </div>
+    <figure class="roi-card">
+      <figcaption>Example: a clinic with about 40 no-shows a month</figcaption>
+      <div class="roi-row"><span>Lost to no-shows now</span><b class="neg">−KSh 200,000/mo</b></div>
+      <div class="roi-row"><span>Won back by FullChair (~60%)</span><b>+KSh 120,000/mo</b></div>
+      <div class="roi-row roi-row--sub"><span>Your FullChair fee</span><b>−KSh 20,000/mo</b></div>
+      <div class="roi-row roi-row--total"><span>Extra in your pocket</span><b>+KSh 100,000/mo</b></div>
+      <span class="roi-badge"><svg class="ic"><use href="#i-bolt"/></svg> ≈ KSh 1.2M more a year</span>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="section section--alt" id="pricing">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow"><svg class="ic"><use href="#i-check"/></svg> Simple pricing</span>
+      <h2 class="section__title">One system. <span class="grad-text">One honest price.</span></h2>
+      <p class="section__sub">No long contracts. No hidden fees. You stay because your chairs are full — not because you're locked in.</p>
+    </div>
+
+    <div class="offer">
+      <div class="offer__main plan plan--feat">
+        <span class="plan__badge">Early-client price</span>
+        <h3 class="plan__name">The No-Show Recovery System</h3>
+        <p class="offer__price"><span>KSh 20,000</span> <small>/ month</small></p>
+        <p class="offer__setup">+ KSh 15,000 one-time setup</p>
+        <ul class="plan__feat">
+          <li><svg class="ic"><use href="#i-check"/></svg> SMS appointment reminders</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Appointment confirmations</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Rescheduling for patients who can't make it</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Done-for-you setup in about 7 days</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Monthly support &amp; message tuning</li>
+        </ul>
+        <button class="btn btn--primary btn--block btn--lg" data-demo>Book a 10-min call</button>
+        <p class="offer__fine">Month-to-month · cancel anytime</p>
+      </div>
+    </div>
+    <p class="plans__note"><svg class="ic"><use href="#i-check"/></svg> Set up in 7 days · your patients just get a text · no app to learn</p>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section__head"><span class="eyebrow"><svg class="ic"><use href="#i-quote"/></svg> What clinics say</span><h2 class="section__title">Fuller schedules. Calmer mornings.</h2></div>
+    <div class="quotes">
+      <figure class="quote"><svg class="ic quote__m"><use href="#i-quote"/></svg><blockquote>Our no-shows dropped by more than half in the first month. The schedule actually holds together now.</blockquote><figcaption><span class="q-av" style="--g:linear-gradient(135deg,#0F6B51,#2FB98C)">WK</span><span><strong>Dr. Wanjiru K.</strong><small>Dental clinic · Nairobi CBD</small></span></figcaption></figure>
+      <figure class="quote"><svg class="ic quote__m"><use href="#i-quote"/></svg><blockquote>My front desk used to spend all morning calling to confirm. Now the texts do it — they're absolutely thrilled.</blockquote><figcaption><span class="q-av" style="--g:linear-gradient(135deg,#A87B2E,#D9B05E)">OM</span><span><strong>Dr. Otieno M.</strong><small>Family dental · Westlands</small></span></figcaption></figure>
+      <figure class="quote"><svg class="ic quote__m"><use href="#i-quote"/></svg><blockquote>Patients confirm before I even open up in the morning. We've stopped guessing who's walking in.</blockquote><figcaption><span class="q-av" style="--g:linear-gradient(135deg,#2FB98C,#A87B2E)">NK</span><span><strong>Dr. Njoroge K.</strong><small>Dental practice · Karen</small></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section--alt" id="faq">
+  <div class="wrap faq__wrap">
+    <div class="section__head section__head--left">
+      <span class="eyebrow"><svg class="ic"><use href="#i-check"/></svg> Questions</span>
+      <h2 class="section__title">Straight answers.</h2>
+      <p class="section__sub">Still unsure? <button class="linkbtn" data-demo>Book a 10-minute call</button> and we'll show you your own numbers.</p>
+    </div>
+    <div class="faq">
+      <details class="faq__item" open><summary>Do my patients need to download anything? <svg class="ic"><use href="#i-chev-down"/></svg></summary><p>No. They just get a normal text message on their phone. Nothing to install, nothing to learn — for them or for your team.</p></details>
+      <details class="faq__item"><summary>How long does setup take? <svg class="ic"><use href="#i-chev-down"/></svg></summary><p>About 7 days. We do all of it. You give us 20 minutes and your appointment list, and we take care of the rest.</p></details>
+      <details class="faq__item"><summary>Will it fit how my clinic already works? <svg class="ic"><use href="#i-chev-down"/></svg></summary><p>Yes. Your team keeps working exactly as they do today. The reminders and confirmations just run quietly in the background.</p></details>
+      <details class="faq__item"><summary>What if a patient still can't make it? <svg class="ic"><use href="#i-chev-down"/></svg></summary><p>We help them rebook on the spot, so the slot gets filled instead of sitting empty. That's the whole point — fewer empty chairs.</p></details>
+      <details class="faq__item"><summary>Am I tied into a contract? <svg class="ic"><use href="#i-chev-down"/></svg></summary><p>No. It's month-to-month. You stay because your chairs are full and it's paying for itself — not because you're locked in.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="cta-final">
+  <div class="wrap cta-final__inner">
+    <h2>Ready to stop losing money to empty chairs?</h2>
+    <p>Book a free 10-minute call. We'll show you how many no-shows you can stop — and exactly what that's worth for your clinic.</p>
+    <div class="cta-final__btns">
+      <button class="btn btn--light btn--lg" data-demo><svg class="ic"><use href="#i-phone"/></svg> Book my 10-min call</button>
+      <a class="btn btn--glass btn--lg" href="#hero"><svg class="ic"><use href="#i-trend"/></svg> Try the calculator</a>
+    </div>
+    <p class="cta-final__fine">Free · no obligation · only 3 clinics taken on this month</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <a href="#top" class="brand"><span class="brand__mark"><svg class="ic"><use href="#i-calcheck"/></svg></span><span class="brand__text">FullChair</span></a>
+      <p>We help dental clinics in Kenya turn no-shows into patients who actually show up.</p>
+    </div>
+    <nav class="footer__col" aria-label="The system"><h4>The system</h4><a href="#included">What you get</a><a href="#scripts">The texts</a><a href="#pricing">Pricing</a><a href="#results">The math</a></nav>
+    <nav class="footer__col" aria-label="Company"><h4>Company</h4><a href="#how">How it works</a><a href="#faq">FAQ</a><button class="linkbtn" data-demo>Book a call</button></nav>
+    <div class="footer__col"><h4>Get in touch</h4><a href="mailto:vengencecalled@proton.me"><svg class="ic"><use href="#i-mail"/></svg> vengencecalled@proton.me</a><button class="linkbtn" data-demo><svg class="ic"><use href="#i-calendar"/></svg> Book a call</button></div>
+  </div>
+  <div class="wrap footer__bottom"><p>© <span id="year"></span> FullChair.</p><p class="footer__demo">Made for dental clinics in Kenya · figures are illustrative estimates.</p></div>
+</footer>
+
+<!-- ============ DEMO MODAL ============ -->
+<div class="modal" id="demoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__card" role="document">
+    <button class="modal__close" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div id="dmBody"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/app.js?v=2" defer></script>
+</body>
+</html>
